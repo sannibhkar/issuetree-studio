@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
 
     const ai = new GoogleGenAI({ apiKey: activeKey });
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       contents: "Reply with the single word: READY",
       config: { temperature: 0, maxOutputTokens: 16 },
     });
@@ -30,10 +30,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       ok: true,
       mode: provided ? "byok" : "env",
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       message: text
-        ? `Connected! Gemini 2.5 Flash responded (${provided ? "your browser key" : "server key"}).`
-        : "Connected to Gemini 2.5 Flash.",
+        ? `Connected! Gemini 3.5 Flash Lite responded (${provided ? "your browser key" : "server key"}).`
+        : "Connected to Gemini 3.5 Flash Lite.",
     });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Connection failed.";

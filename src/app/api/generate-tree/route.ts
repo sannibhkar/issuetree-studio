@@ -75,14 +75,24 @@ Provide 4 kpis, 3 executivePillars, and 3 MECE branches. Use realistic numbers.
 Problem: "${prompt}"
 Framework template: "${baseCase.template}"`;
 
-      const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: systemPrompt,
-        config: {
-          temperature: 0.4,
-          responseMimeType: "application/json",
-        },
-      });
+      let response;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          response = await ai.models.generateContent({
+            model: "gemini-3.5-flash-lite",
+            contents: systemPrompt,
+            config: {
+              temperature: 0.4,
+              responseMimeType: "application/json",
+            },
+          });
+          break;
+        } catch (retryErr) {
+          if (attempt === 1) throw retryErr;
+          await new Promise((r) => setTimeout(r, 900));
+        }
+      }
+      if (!response) throw new Error("Empty Gemini response");
 
       const rawText = (response.text ?? "").trim();
       const cleaned = rawText
@@ -195,7 +205,7 @@ Framework template: "${baseCase.template}"`;
       return NextResponse.json({
         caseStudy: upgraded,
         source: "ai",
-        message: "Live Gemini 2.5 Flash built your tailored MECE issue tree, KPIs, and plain-English SCQA.",
+        message: "Live Gemini 3.5 Flash Lite built your tailored MECE issue tree, KPIs, and plain-English SCQA.",
       });
     } catch (aiErr) {
       console.warn("Gemini live call failed, falling back to local engine:", aiErr);

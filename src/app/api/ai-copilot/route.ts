@@ -79,7 +79,7 @@ ${ctx.sqlQuery ? `- SQL:\n${ctx.sqlQuery.slice(0, 600)}` : ""}
 User asks: ${question}`;
 
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: "gemini-3.5-flash-lite",
         contents: prompt,
         config: { temperature: 0.45, maxOutputTokens: 380 },
       });

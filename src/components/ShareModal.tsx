@@ -48,7 +48,7 @@ It turns messy business problems into crystal-clear decisions anyone can follow:
 ✅ Live sensitivity & waterfall bridge simulator
 ✅ One-click PDF executive memo + Gemini AI Copilot
 
-Built with Next.js, TypeScript, Tailwind CSS, Recharts, Framer Motion & Google Gemini 2.5 Flash — redesigned with Material Design 3.
+Built with Next.js, TypeScript, Tailwind CSS, Recharts, Framer Motion & Google Gemini 3.5 Flash Lite — designed with Material Design 3.
 
 Try it live: ${shareUrl}
 Source code: https://github.com/your-username/issuetree-studio

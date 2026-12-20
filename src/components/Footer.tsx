@@ -7,7 +7,7 @@ const FRAMEWORKS = [
   "Minto Pyramid",
   "SCQA",
   "Six Sigma DMAIC",
-  "Gemini 2.5 Flash",
+  "Gemini 3.5 Flash Lite",
 ];
 
 interface FooterProps {

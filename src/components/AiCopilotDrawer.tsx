@@ -116,7 +116,7 @@ export function AiCopilotDrawer({
                     onClick={onOpenSettings}
                     className="text-[11px] font-medium text-[var(--md-primary)] hover:underline cursor-pointer"
                   >
-                    {hasApiKey ? "Gemini 2.5 Flash Live" : "Local Mode · Add Gemini Key"}
+                    {hasApiKey ? "Gemini 3.5 Flash Lite Live" : "Server AI / Add Key"}
                   </button>
                 </div>
               </div>
@@ -166,7 +166,7 @@ export function AiCopilotDrawer({
                     {renderSimpleMarkdown(m.content)}
                     {m.role === "assistant" && m.source && (
                       <div className="pt-1 text-[10px] font-medium opacity-60">
-                        {m.source === "ai" ? "Gemini 2.5 Flash" : "Smart Local Coach"}
+                        {m.source === "ai" ? "Gemini 3.5 Flash Lite" : "Smart Local Coach"}
                       </div>
                     )}
                   </div>

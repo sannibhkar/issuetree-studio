@@ -1,6 +1,6 @@
 # IssueTree Studio
 
-An interactive, **Google Material Design 3** structured problem-solving workbench powered by **Gemini 2.5 Flash**. Built so both executives (non-technical readers) and analysts can turn messy business problems into crisp, data-backed decisions.
+An interactive, **Google Material Design 3** structured problem-solving workbench powered by **Gemini 3.5 Flash Lite**. Built so both executives (non-technical readers) and analysts can turn messy business problems into crisp, data-backed decisions.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/your-username/issuetree-studio)
 
@@ -26,7 +26,7 @@ An interactive, **Google Material Design 3** structured problem-solving workbenc
 
 - **Framework:** Next.js 16 (App Router) + TypeScript
 - **Styling:** Tailwind CSS v4 with Material Design 3 CSS variables
-- **AI:** Google Gemini 2.5 Flash via `@google/genai` (optional key — works offline via Smart Local Engine)
+- **AI:** Google Gemini 3.5 Flash Lite via `@google/genai` (optional key — works offline via Smart Local Engine)
 - **Visualizations:** Recharts + custom orthogonal MECE issue tree canvas
 - **Motion:** Framer Motion + `canvas-confetti`
 

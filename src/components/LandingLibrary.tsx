@@ -99,7 +99,7 @@ export function LandingLibrary({
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)] text-xs font-semibold">
             <Sparkles className="w-3.5 h-3.5" />
             {hasApiKey
-              ? "Powered by Gemini 2.5 Flash (Live)"
+              ? "Powered by Gemini 3.5 Flash Lite (Live)"
               : "Works instantly — connect Gemini AI anytime"}
           </div>
 
