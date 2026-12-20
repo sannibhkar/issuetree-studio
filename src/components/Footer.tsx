@@ -46,7 +46,7 @@ export function Footer({ onOpenShare }: FooterProps) {
             </button>
           )}
           <a
-            href="https://github.com/your-username/issuetree-studio"
+            href="https://github.com/sannibhkar/issuetree-studio"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1 hover:text-[var(--md-primary)] transition-colors"

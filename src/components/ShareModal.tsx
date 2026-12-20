@@ -51,11 +51,11 @@ It turns messy business problems into crystal-clear decisions anyone can follow:
 Built with Next.js, TypeScript, Tailwind CSS, Recharts, Framer Motion & Google Gemini 3.5 Flash Lite — designed with Material Design 3.
 
 Try it live: ${shareUrl}
-Source code: https://github.com/your-username/issuetree-studio
+Source code: https://github.com/sannibhkar/issuetree-studio
 
 #ProductManagement #Consulting #Analytics #AI #NextJS #Portfolio`;
 
-  const gitCommands = `git remote add origin https://github.com/<your-username>/issuetree-studio.git
+  const gitCommands = `git remote add origin https://github.com/<sannibhkar>/issuetree-studio.git
 git branch -M main
 git push -u origin main`;
 
