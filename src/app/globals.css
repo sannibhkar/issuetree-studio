@@ -1,26 +1,209 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Google Material Design 3 — Light Tonal Palette */
+  --md-primary: #0b57d0;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d3e3fd;
+  --md-on-primary-container: #041e49;
+
+  --md-secondary-container: #e8eef7;
+  --md-on-secondary-container: #1f3352;
+
+  --md-surface: #f7f9fc;
+  --md-surface-lowest: #ffffff;
+  --md-surface-low: #f2f5fa;
+  --md-surface-container: #ecf1f8;
+  --md-surface-high: #e3e9f3;
+  --md-on-surface: #1f1f1f;
+  --md-on-surface-variant: #444746;
+  --md-outline: #747775;
+  --md-outline-variant: #dbe1ea;
+
+  --md-success: #146c2e;
+  --md-success-container: #c4eed0;
+  --md-on-success-container: #072711;
+
+  --md-warning: #8f4e00;
+  --md-warning-container: #ffe2a8;
+  --md-on-warning-container: #2e1500;
+
+  --md-error: #b3261e;
+  --md-error-container: #f9dedc;
+  --md-on-error-container: #410e0b;
+
+  --md-info-container: #c2e7ff;
+  --md-on-info-container: #001d35;
+
+  --md-elevation-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px 1px rgba(15, 23, 42, 0.06);
+  --md-elevation-2: 0 2px 6px 2px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.08);
+  --md-elevation-3: 0 6px 18px 2px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.dark {
+  /* Google Material Design 3 — Dark Tonal Palette */
+  --md-primary: #a8c7fa;
+  --md-on-primary: #062e6f;
+  --md-primary-container: #0842a0;
+  --md-on-primary-container: #d3e3fd;
+
+  --md-secondary-container: #252c38;
+  --md-on-secondary-container: #d4deef;
+
+  --md-surface: #111318;
+  --md-surface-lowest: #191d24;
+  --md-surface-low: #1d222a;
+  --md-surface-container: #232833;
+  --md-surface-high: #2c3340;
+  --md-on-surface: #e3e5e9;
+  --md-on-surface-variant: #b8bcc4;
+  --md-outline: #8e9299;
+  --md-outline-variant: #313844;
+
+  --md-success: #6dd58c;
+  --md-success-container: #0f5223;
+  --md-on-success-container: #c4eed0;
+
+  --md-warning: #ffba49;
+  --md-warning-container: #5c3200;
+  --md-on-warning-container: #ffe2a8;
+
+  --md-error: #f2b8b5;
+  --md-error-container: #8c1d18;
+  --md-on-error-container: #f9dedc;
+
+  --md-info-container: #004a77;
+  --md-on-info-container: #c2e7ff;
+
+  --md-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 3px 1px rgba(0, 0, 0, 0.25);
+  --md-elevation-2: 0 2px 8px 2px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --md-elevation-3: 0 8px 24px rgba(0, 0, 0, 0.55);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-display), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: var(--font-display), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* M3 surface helpers */
+.m3-card {
+  background-color: var(--md-surface-lowest);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 24px;
+  box-shadow: var(--md-elevation-1);
+}
+
+.m3-card-tonal {
+  background-color: var(--md-surface-container);
+  border: 1px solid transparent;
+  border-radius: 20px;
+}
+
+.m3-elevated {
+  background-color: var(--md-surface-lowest);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 24px;
+  box-shadow: var(--md-elevation-2);
+}
+
+.m3-interactive {
+  transition: transform 0.16s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.m3-interactive:hover {
+  box-shadow: var(--md-elevation-2);
+}
+
+.m3-interactive:active {
+  transform: scale(0.99);
+}
+
+/* Clean M3 dot-grid canvas for issue tree */
+.tree-canvas-bg {
+  background-color: var(--md-surface-low);
+  background-image: radial-gradient(color-mix(in srgb, var(--md-outline) 26%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Soft Google-style scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--md-outline) 35%, transparent);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Material 3 Expressive Range Slider */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--md-surface-high);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--md-primary);
+  border: 3px solid var(--md-surface-lowest);
+  box-shadow: 0 2px 6px rgba(11, 87, 208, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1);
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Print / Executive PDF styling */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 12mm 14mm 12mm;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background: #ffffff !important;
+    color: #1f1f1f !important;
+    font-size: 10pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-card {
+    box-shadow: none !important;
+    border-color: #dbe1ea !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
