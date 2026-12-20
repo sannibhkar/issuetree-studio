@@ -54,7 +54,7 @@ export function Footer({ onOpenShare }: FooterProps) {
             GitHub <ExternalLink className="w-3 h-3" />
           </a>
           <a
-            href="https://linkedin.com/in/your-profile"
+            href="https://www.linkedin.com/in/sannibh/"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1 hover:text-[var(--md-primary)] transition-colors"
