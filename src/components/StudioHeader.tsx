@@ -14,6 +14,8 @@ import {
   Share2,
   LayoutGrid,
   CheckCircle2,
+  Shuffle,
+  Loader2,
 } from "lucide-react";
 import { WorkflowStep } from "@/types/case";
 
@@ -33,6 +35,8 @@ interface StudioHeaderProps {
   apiStatus: "idle" | "live" | "error";
   onOpenSettings: () => void;
   onOpenShare: () => void;
+  onSurpriseMe: () => void;
+  isSurprising: boolean;
   onShowLibrary: () => void;
   showLibrary: boolean;
 }
@@ -66,6 +70,8 @@ export function StudioHeader({
   apiStatus,
   onOpenSettings,
   onOpenShare,
+  onSurpriseMe,
+  isSurprising,
   onShowLibrary,
   showLibrary,
 }: StudioHeaderProps) {
@@ -185,6 +191,22 @@ export function StudioHeader({
               <span className="hidden sm:inline">{isGrillMode ? "Exit Practice" : "Practice"}</span>
             </button>
           )}
+
+          {/* One-click New AI Problem Pill */}
+          <button
+            type="button"
+            onClick={onSurpriseMe}
+            disabled={isSurprising}
+            className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs font-semibold bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)] hover:bg-[var(--md-surface-high)] disabled:opacity-50 transition-colors cursor-pointer"
+            title="Auto-generate a brand-new complex business problem using Gemini AI"
+          >
+            {isSurprising ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <Shuffle className="w-3.5 h-3.5" />
+            )}
+            <span className="hidden lg:inline">{isSurprising ? "Inventing…" : "New Problem"}</span>
+          </button>
 
           {/* Share & Publish Pill */}
           <button

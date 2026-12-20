@@ -34,6 +34,7 @@ import { AiCopilotDrawer, CopilotMessage } from "./AiCopilotDrawer";
 import { Footer } from "./Footer";
 
 const API_KEY_STORAGE = "issuetree_studio_gemini_key";
+const SAVED_CASES_STORAGE = "issuetree_studio_saved_cases";
 
 function cloneCase(c: CaseStudy): CaseStudy {
   return JSON.parse(JSON.stringify(c)) as CaseStudy;
@@ -63,6 +64,8 @@ export function IssueTreeStudioApp() {
   const [apiKey, setApiKey] = useState("");
   const [apiStatus, setApiStatus] = useState<"idle" | "live" | "error">("idle");
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isSurprising, setIsSurprising] = useState(false);
+  const [savedCases, setSavedCases] = useState<CaseStudy[]>([]);
   const [generationBanner, setGenerationBanner] = useState<{
     source: "ai" | "local";
     message: string;
@@ -94,6 +97,11 @@ export function IssueTreeStudioApp() {
       if (saved) {
         setApiKey(saved);
         setApiStatus("live");
+      }
+      const rawCases = window.localStorage.getItem(SAVED_CASES_STORAGE);
+      if (rawCases) {
+        const parsed = JSON.parse(rawCases) as CaseStudy[];
+        if (Array.isArray(parsed)) setSavedCases(parsed.slice(0, 9));
       }
       const params = new URLSearchParams(window.location.search);
       const caseParam = params.get("case");
@@ -208,6 +216,15 @@ export function IssueTreeStudioApp() {
         error?: string;
       };
       if (!res.ok || !data.caseStudy) throw new Error(data.error || "Could not generate issue tree");
+      setSavedCases((prev) => {
+        const next = [data.caseStudy!, ...prev.filter((p) => p.id !== data.caseStudy!.id)].slice(0, 9);
+        try {
+          window.localStorage.setItem(SAVED_CASES_STORAGE, JSON.stringify(next));
+        } catch {
+          // ignore
+        }
+        return next;
+      });
       loadCase(data.caseStudy, 1);
       setGenerationBanner({
         source: data.source ?? "local",
@@ -221,6 +238,52 @@ export function IssueTreeStudioApp() {
     } finally {
       setIsGenerating(false);
     }
+  };
+
+  const handleSurpriseMe = async () => {
+    setIsSurprising(true);
+    setGenerationBanner(null);
+    try {
+      const excludeTitles = [
+        ...savedCases.map((c) => c.title),
+        activeCase.title,
+      ];
+      const rpRes = await fetch("/api/random-problem", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          apiKey: apiKey || undefined,
+          excludeTitles,
+        }),
+      });
+      const rpData = (await rpRes.json()) as {
+        prompt?: string;
+        template?: TemplateType;
+      };
+      if (!rpRes.ok || !rpData.prompt) {
+        throw new Error("Could not invent a new problem.");
+      }
+      await handleGenerateCustom(rpData.prompt, rpData.template ?? "profitability");
+    } catch (err) {
+      setGenerationBanner({
+        source: "local",
+        message: err instanceof Error ? err.message : "Could not generate a random problem.",
+      });
+    } finally {
+      setIsSurprising(false);
+    }
+  };
+
+  const handleDeleteSavedCase = (id: string) => {
+    setSavedCases((prev) => {
+      const next = prev.filter((c) => c.id !== id);
+      try {
+        window.localStorage.setItem(SAVED_CASES_STORAGE, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
   };
 
   const handleAskCopilot = async (question: string, contextNode?: TreeNode) => {
@@ -424,6 +487,8 @@ export function IssueTreeStudioApp() {
         apiStatus={apiStatus}
         onOpenSettings={() => setIsSettingsOpen(true)}
         onOpenShare={() => setIsShareOpen(true)}
+        onSurpriseMe={handleSurpriseMe}
+        isSurprising={isSurprising}
         onShowLibrary={() => setShowLibrary(true)}
         showLibrary={showLibrary}
       />
@@ -432,9 +497,13 @@ export function IssueTreeStudioApp() {
         {showLibrary ? (
           <LandingLibrary
             cases={FLAGSHIP_CASES}
+            savedCases={savedCases}
+            onDeleteSavedCase={handleDeleteSavedCase}
             onSelectCase={(c) => loadCase(c, 1)}
             onGenerateCustom={handleGenerateCustom}
+            onSurpriseMe={handleSurpriseMe}
             isGenerating={isGenerating}
+            isSurprising={isSurprising}
             hasApiKey={Boolean(apiKey)}
             onOpenSettings={() => setIsSettingsOpen(true)}
           />

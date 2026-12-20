@@ -16,15 +16,21 @@ import {
   SlidersHorizontal,
   FileCheck2,
   Send,
+  Shuffle,
+  Trash2,
 } from "lucide-react";
 import { CaseStudy, TemplateType } from "@/types/case";
 import { FRAMEWORK_TEMPLATES } from "@/data/templates";
 
 interface LandingLibraryProps {
   cases: CaseStudy[];
+  savedCases: CaseStudy[];
+  onDeleteSavedCase: (id: string) => void;
   onSelectCase: (c: CaseStudy) => void;
   onGenerateCustom: (prompt: string, template: TemplateType) => Promise<void>;
+  onSurpriseMe: () => Promise<void>;
   isGenerating: boolean;
+  isSurprising: boolean;
   hasApiKey: boolean;
   onOpenSettings: () => void;
 }
@@ -72,9 +78,13 @@ const QUICK_PROMPTS = [
 
 export function LandingLibrary({
   cases,
+  savedCases,
+  onDeleteSavedCase,
   onSelectCase,
   onGenerateCustom,
+  onSurpriseMe,
   isGenerating,
+  isSurprising,
   hasApiKey,
   onOpenSettings,
 }: LandingLibraryProps) {
@@ -143,23 +153,43 @@ export function LandingLibrary({
                   </button>
                 ))}
               </div>
-              <button
-                type="submit"
-                disabled={isGenerating || prompt.trim().length < 6}
-                className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[var(--md-primary)] hover:opacity-95 disabled:opacity-45 text-[var(--md-on-primary)] text-sm font-semibold shadow-sm transition-all cursor-pointer"
-              >
-                {isGenerating ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Building…
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-3.5 h-3.5" />
-                    Build Tree
-                  </>
-                )}
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={onSurpriseMe}
+                  disabled={isGenerating || isSurprising}
+                  className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-[var(--md-primary-container)] hover:brightness-95 disabled:opacity-45 text-[var(--md-on-primary-container)] text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+                >
+                  {isSurprising ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Inventing…
+                    </>
+                  ) : (
+                    <>
+                      <Shuffle className="w-4 h-4" />
+                      New AI Problem
+                    </>
+                  )}
+                </button>
+                <button
+                  type="submit"
+                  disabled={isGenerating || isSurprising || prompt.trim().length < 6}
+                  className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[var(--md-primary)] hover:opacity-95 disabled:opacity-45 text-[var(--md-on-primary)] text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer"
+                >
+                  {isGenerating && !isSurprising ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Building…
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-3.5 h-3.5" />
+                      Build Tree
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </form>
 
@@ -217,6 +247,70 @@ export function LandingLibrary({
           })}
         </div>
       </section>
+
+      {/* Saved AI-Generated Problems (when user generates new ones) */}
+      {savedCases.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+            <div>
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--md-on-surface)] tracking-tight flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-[var(--md-primary)]" />
+                Your AI-Generated Problems ({savedCases.length})
+              </h2>
+              <p className="text-xs text-[var(--md-on-surface-variant)] mt-0.5">
+                Saved locally in your browser — click any card to reopen or generate another anytime.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onSurpriseMe}
+              disabled={isGenerating || isSurprising}
+              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[var(--md-primary)] text-[var(--md-on-primary)] text-xs font-semibold cursor-pointer self-start sm:self-auto"
+            >
+              {isSurprising ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Shuffle className="w-3.5 h-3.5" />}
+              Generate Another
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {savedCases.map((sc) => (
+              <div
+                key={sc.id}
+                onClick={() => onSelectCase(sc)}
+                className="m3-card m3-interactive p-5 flex flex-col justify-between gap-3 cursor-pointer hover:border-[var(--md-primary)]/50"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]">
+                      {sc.industry} · {sc.template.replace("_", " ")}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onDeleteSavedCase(sc.id);
+                      }}
+                      title="Delete saved case"
+                      className="p-1 rounded-full text-[var(--md-on-surface-variant)] hover:bg-[var(--md-error-container)] hover:text-[var(--md-error)] cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                  <h3 className="font-display font-bold text-base text-[var(--md-on-surface)] leading-snug">
+                    {sc.title}
+                  </h3>
+                  <p className="text-xs text-[var(--md-on-surface-variant)] line-clamp-2 leading-relaxed">
+                    {sc.headline}
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-[var(--md-outline-variant)] flex items-center justify-between text-xs">
+                  <span className="text-[var(--md-on-surface-variant)] truncate">{sc.clientLabel}</span>
+                  <span className="font-semibold text-[var(--md-primary)] shrink-0">Open →</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Flagship Interactive Case Library */}
       <section className="space-y-5">
