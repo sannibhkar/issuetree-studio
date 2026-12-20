@@ -39,7 +39,7 @@ export function ShareModal({
         : `${window.location.origin}/?case=${encodeURIComponent(caseId)}&step=${activeStep}`
       : "https://your-issuetree-studio.vercel.app";
 
-  const linkedInPost = `Excited to share **IssueTree Studio** — an interactive AI-powered problem-solving workbench I built!
+  const linkedInPost = `Excited to share IssueTree Studio — an interactive AI-powered problem-solving workbench I built!
 
 It turns messy business problems into crystal-clear decisions anyone can follow:
 ✅ SCQA story framing (plain English)
@@ -82,7 +82,7 @@ git push -u origin main`;
             exit={{ opacity: 0, scale: 0.94, y: 12 }}
             className="no-print fixed z-50 inset-0 flex items-center justify-center p-4 pointer-events-none"
           >
-            <div className="pointer-events-auto w-full max-w-lg max-h-[88vh] rounded-[28px] bg-[var(--md-surface-lowest)] border border-[var(--md-outline-variant)] shadow-[var(--md-elevation-3)] flex flex-col overflow-hidden">
+            <div className="pointer-events-auto w-full max-w-lg max-h-[88vh] rounded-[28px] bg-white dark:bg-[#191D24] border border-[var(--md-outline-variant)] shadow-[var(--md-elevation-3)] flex flex-col overflow-hidden">
               {/* Header */}
               <div className="px-6 py-5 border-b border-[var(--md-outline-variant)] flex items-center justify-between bg-[var(--md-surface-low)]">
                 <div className="flex items-center gap-3">
@@ -151,8 +151,8 @@ git push -u origin main`;
                     </li>
                     <li>Push this local folder with the commands below:</li>
                   </ol>
-                  <div className="relative rounded-xl bg-[#14171D] text-sky-100 p-3 font-mono text-[11px] overflow-x-auto">
-                    <pre>{gitCommands}</pre>
+                  <div className="relative rounded-xl bg-[#14171D] text-sky-100 p-3 pr-20 font-mono text-[11px] overflow-x-auto">
+                    <pre className="whitespace-pre-wrap break-all">{gitCommands}</pre>
                     <button
                       type="button"
                       onClick={() => copyText("git", gitCommands)}

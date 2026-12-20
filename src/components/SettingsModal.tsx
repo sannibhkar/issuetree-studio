@@ -82,7 +82,7 @@ export function SettingsModal({
           >
             <form
               onSubmit={handleSave}
-              className="pointer-events-auto w-full max-w-md rounded-[28px] bg-[var(--md-surface-lowest)] border border-[var(--md-outline-variant)] shadow-[var(--md-elevation-3)] overflow-hidden"
+              className="pointer-events-auto w-full max-w-md rounded-[28px] bg-white dark:bg-[#191D24] border border-[var(--md-outline-variant)] shadow-[var(--md-elevation-3)] overflow-hidden"
             >
               <div className="px-6 py-5 border-b border-[var(--md-outline-variant)] flex items-center justify-between bg-[var(--md-surface-low)]">
                 <div className="flex items-center gap-3">

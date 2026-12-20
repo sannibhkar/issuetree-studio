@@ -99,7 +99,7 @@ export function AiCopilotDrawer({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 400, damping: 32 }}
-            className="no-print fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] sm:w-[400px] h-[540px] max-h-[82vh] rounded-[28px] bg-[var(--md-surface-lowest)] border border-[var(--md-outline-variant)] shadow-[var(--md-elevation-3)] flex flex-col overflow-hidden"
+            className="no-print fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] sm:w-[400px] h-[540px] max-h-[82vh] rounded-[28px] bg-white dark:bg-[#191D24] border border-[var(--md-outline-variant)] shadow-[var(--md-elevation-3)] flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="px-5 py-4 bg-[var(--md-primary-container)]/60 border-b border-[var(--md-outline-variant)] flex items-center justify-between">

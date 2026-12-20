@@ -277,17 +277,22 @@ export function LandingLibrary({
                   </p>
 
                   {/* Clean metric pill strip */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+                  <div className="grid grid-cols-2 gap-2.5 pt-1">
                     {c.kpis.map((kpi) => (
                       <div
                         key={kpi.label}
-                        className="rounded-2xl bg-[var(--md-surface-low)] px-3 py-2.5"
+                        className="rounded-2xl bg-[var(--md-surface-low)] px-3.5 py-2.5"
                       >
-                        <div className="text-[10px] font-medium text-[var(--md-on-surface-variant)] truncate">
+                        <div className="text-[11px] font-medium text-[var(--md-on-surface-variant)]">
                           {kpi.label}
                         </div>
-                        <div className="font-mono font-bold text-sm text-[var(--md-on-surface)] mt-0.5">
-                          {kpi.value}
+                        <div className="flex items-baseline justify-between gap-2 mt-0.5">
+                          <span className="font-mono font-bold text-sm text-[var(--md-on-surface)]">
+                            {kpi.value}
+                          </span>
+                          <span className="text-[10px] text-[var(--md-on-surface-variant)] truncate">
+                            {kpi.delta}
+                          </span>
                         </div>
                       </div>
                     ))}

@@ -172,9 +172,9 @@ export function Step3SqlValidator({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
         {/* Left: Hypothesis List */}
-        <div className="lg:col-span-4 space-y-2.5">
+        <div className="md:col-span-4 space-y-2.5">
           <div className="text-xs font-semibold text-[var(--md-on-surface-variant)] px-2">
             Ideas to Test ({hypotheses.length})
           </div>
@@ -217,7 +217,7 @@ export function Step3SqlValidator({
         </div>
 
         {/* Right: Evidence Canvas */}
-        <div className="lg:col-span-8 space-y-5">
+        <div className="md:col-span-8 space-y-5">
           {/* Plain-English Verdict Card (always visible & prominent!) */}
           {sql && (
             <div
