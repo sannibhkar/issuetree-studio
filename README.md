@@ -1,282 +1,255 @@
-# IssueTree Studio
+<div align="center">
 
-**An AI-powered structured problem-solving & MECE consulting workbench** — built with **Next.js 16**, **React 19**, **TypeScript**, **Google Material Design 3**, and **Gemini 3.5 Flash Lite**.
+# 🌳 IssueTree Studio
 
-> Turn messy business problems into visual issue trees, data-backed answers, financial impact bridges, and crisp one-page executive memos — **even when practicing solo.**
+**An AI-powered structured problem-solving & MECE consulting workbench**  
+Built with **Next.js 16** · **React 19** · **TypeScript** · **Google Material Design 3** · **Gemini 3.5 Flash Lite**
 
-### Live Demo: [https://issuetree-studio.vercel.app](https://issuetree-studio.vercel.app)
+### 🚀 Live Public App: **[issuetree-studio.vercel.app](https://issuetree-studio.vercel.app)**
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-issuetree--studio.vercel.app-0B57D0?style=for-the-badge&logo=vercel&logoColor=white)](https://issuetree-studio.vercel.app)
+[![GitHub Repo](https://img.shields.io/badge/Source-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sannibhkar/issuetree-studio)
+[![Gemini AI](https://img.shields.io/badge/AI-Gemini%203.5%20Flash%20Lite-1A73E8?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+[![Material Design 3](https://img.shields.io/badge/UI-Material%20Design%203-146C2E?style=for-the-badge)](https://m3.material.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](./LICENSE)
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Gemini AI](https://img.shields.io/badge/Gemini-3.5%20Flash%20Lite-0B57D0?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
-[![Material Design 3](https://img.shields.io/badge/UI-Material%20Design%203-146C2E)](https://m3.material.io/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/sannibhkar/issuetree-studio)
+<br/>
 
----
+![IssueTree Studio — Landing Hero & AI Problem Gallery](docs/screenshots/01-landing-hero.png)
 
-## Table of Contents
-1. [Why I Built This (The MBA Story)](#why-i-built-this-the-mba-story)
-2. [Everything IssueTree Studio Can Do](#everything-issuetree-studio-can-do)
-3. [Pre-Loaded Flagship Cases](#pre-loaded-flagship-cases)
-4. [Complete File Structure (What You Need to Run It)](#complete-file-structure-what-you-need-to-run-it)
-5. [How to Build Something Like This From Scratch](#how-to-build-something-like-this-from-scratch)
-6. [How to Run It on Your Computer (Mac / Windows / Linux)](#how-to-run-it-on-your-computer-mac--windows--linux)
-7. [Step-by-Step Guide: Deploy to Vercel (Free)](#step-by-step-guide-deploy-to-vercel-free)
-8. [Troubleshooting & Security Tips](#troubleshooting--security-tips)
-9. [License & Frameworks Referenced](#license--frameworks-referenced)
+</div>
 
 ---
 
-## Why I Built This (The MBA Story)
+## 🧭 Table of Contents
+1. [🎓 Why I Built This (The MBA Story)](#-why-i-built-this-the-mba-story)
+2. [🖼️ Live App Walkthrough (Screenshots)](#️-live-app-walkthrough-screenshots)
+3. [🔘 What Every Button Does (Quick Guide)](#-what-every-button-does-quick-guide)
+4. [📦 Pre-Loaded Flagship Case Studies](#-pre-loaded-flagship-case-studies)
+5. [🛠️ Issues Faced & How I Fixed Them](#️-issues-faced--how-i-fixed-them)
+6. [📁 Complete File Structure (Everything Needed to Run)](#-complete-file-structure-everything-needed-to-run)
+7. [🧱 How to Build This From Scratch](#-how-to-build-this-from-scratch)
+8. [💻 Run on Your Computer (Mac / Windows / Linux)](#-run-on-your-computer-mac--windows--linux)
+9. [☁️ Deploy Your Own Copy to Vercel (Free)](#️-deploy-your-own-copy-to-vercel-free)
+10. [📄 License & Consulting Frameworks](#-license--consulting-frameworks)
 
-### The Problem I Was Facing
-Preparing for consulting interviews during an MBA (MBB, Big 4, boutique strategy, and product/analytics roles) comes with three stubborn frustrations:
+---
 
-1. **Static PDF casebooks don't teach you *how* to think.** Reading someone else's finished tree makes every case look obvious — until you face an unfamiliar prompt in a live interview and freeze.
-2. **Solo practice lacks partner feedback.** You can't always find a case buddy at midnight to challenge your prioritization, push back on your logic, or tell you whether a branch is actually high-yield.
-3. **Disconnected quant and storytelling.** Traditional prep splits *frameworks* (scribbled on paper), *data analysis* (SQL/Excel), *math* (rough mental estimates), and *synthesis* (the final 60-second recommendation). Real consulting — and partner-round interviews — demand connecting all four smoothly.
+## 🎓 Why I Built This (The MBA Story)
 
-### How I Came Up With This Idea
-I wanted **one interactive studio** where an MBA student can train the exact muscle real engagement teams use: take a messy business headline, frame it cleanly using **SCQA**, map a **MECE** tree without overlap, validate each hypothesis with real data (**and explain it simply** to a non-technical stakeholder), stress-test the financial impact with sliders, and walk out with a boardroom-ready **Minto Pyramid** memo.
+### 😓 The Problem I Was Facing
+While preparing for consulting interviews during my MBA (MBB, Big 4, boutique strategy, and business analytics roles), I kept running into the same three walls:
 
-Pairing **Google Material Design 3** (calm, clutter-free visual clarity) with **Gemini 3.5 Flash Lite** (unlimited fresh industry scenarios + always-on AI partner coaching) turns static case prep into an interactive, repeatable workbench.
+1. **Static PDF casebooks don't teach *how* to think.** Reading someone else's finished tree makes every case look obvious — until you face an unfamiliar prompt in a live interview and freeze.
+2. **Solo practice has zero partner pushback.** At midnight, you don't have a partner asking *"Why are you checking plant costs before rebates?"* or *"Explain that chart to me in one sentence."*
+3. **Quant and storytelling live in separate silos.** Prep usually splits *frameworks* (rough paper trees), *data* (SQL/Excel), *math* (back-of-the-envelope guesses), and *synthesis* (the final recommendation) — whereas real interviews expect all four connected seamlessly.
 
-### What Issues This Solves for MBA Students & Aspiring Consultants
+### 💡 How I Came Up With This Idea
+I wished there was **one calm, visual, interactive studio** where any MBA student (or non-technical stakeholder!) could take a messy business problem from **headline → SCQA → MECE tree → data verdict → financial bridge → 1-page executive memo** — with **Gemini AI** acting as both a case generator and an on-demand consulting partner.
 
-| Interview / Prep Challenge | How IssueTree Studio Solves It |
+### ✅ What Issues This Solves
+
+| Consulting Prep Pain Point | How IssueTree Studio Fixes It |
 | :--- | :--- |
-| Running out of fresh practice cases | One-click **New AI Problem** button invents fresh, quantified scenarios across Aviation, Healthcare, EVs, FinTech, Renewables, Retail, SaaS & more — saved in **Your AI-Generated Problems**. |
-| Rigid, memorized frameworks | Interactive branching **MECE Issue Tree** with switchable templates (*Profitability, Market Entry, M&A, Pricing, Operations/DMAIC*) where you add, edit, expand, collapse, and color-code branches. |
-| Not knowing what to prioritize first | **Practice Mode ("Grill Me")** hides statuses/answers and scores your chosen branch (`Partner-Grade`, `Solid`, `Low-Yield`) with instant hints & partner-style feedback. |
-| Getting lost in technical data / SQL | **Evidence Lab** defaults to **Simple View** (plain-English verdict card + visual chart) with a one-click toggle to **Analyst SQL** (CTEs, window functions, copyable queries, sortable output table). |
-| Weak math / hand-waved recommendations | **Impact Simulator** lets you drag sliders across *Conservative / Base / Upside* presets and watch a live **Step-by-Step Value Bridge**, payback time, and Year-1 ROI recalculate. |
-| Struggling to synthesize under pressure | **AI Partner Copilot** drafts 30-second CEO pitches, simplifies jargon, and challenges blind spots; **1-Page Memo** exports print-ready PDF & Markdown. |
+| Running out of fresh practice cases | **🔀 New AI Problem** invents unlimited, quantified scenarios across Aviation, Healthcare, EVs, FinTech, Renewables, Retail & SaaS — saved in **Your AI-Generated Problems**. |
+| Rigid memorized frameworks | Interactive branching **MECE Issue Tree** with 5 switchable templates (*Profitability, Market Entry, M&A, Pricing, Ops/DMAIC*). |
+| Guessing which branch matters most | **🔥 Practice Mode** masks answers and scores your prioritization (`Partner-Grade`, `Solid`, `Low-Yield`) with instant hints. |
+| Getting intimidated by SQL & raw tables | **Evidence Lab** defaults to **Simple View** (plain-English verdict card + chart) with a one-click toggle to **Analyst SQL**. |
+| Hand-waved numbers in recommendations | **Impact Sim** sliders & *Conservative / Base / Upside* presets update a live **Value Bridge Waterfall**, payback time, and ROI. |
+| Struggling to summarize under pressure | **✨ Ask AI Copilot** simplifies jargon and writes 30-second CEO pitches; **1-Page Memo** exports PDF & Markdown. |
 
 ---
 
-## Everything IssueTree Studio Can Do
+## 🖼️ Live App Walkthrough (Screenshots)
 
-### The 5-Step Consulting Workflow
-1. **Overview (SCQA Canvas)**
-   - Edit **Situation**, **Complication**, **Question**, and **Day-1 Answer** live.
-   - Review baseline KPI cards and domain-specific diagnostic charts — each with an *"In short:"* plain-English takeaway strip.
-   - One-click **Explain Simply** and **Turn into 30s pitch** buttons powered by Gemini.
-2. **Issue Tree (Interactive MECE Canvas)**
-   - Left-to-right recursive tree with orthogonal connector lines (`Main Problem → Category → Driver → Testable Idea`).
-   - Zoom (`55%–120%`), expand/collapse branches, filter by status (`Priority`, `Testing`, `Proven`, `Ruled Out`, `To Check`), switch between 5 consulting templates, and click any node to open the **Slide-Out Inspector Drawer**.
-   - **Practice Mode ("Grill Me")** masks labels/statuses and evaluates your prioritization like a McKinsey partner.
-3. **Evidence Lab (Dual-Audience Data Validation)**
-   - **Simple View (Default):** Prominent green/amber/red verdict card, quantified impact badge, and Recharts visual immediately visible — zero SQL knowledge needed.
-   - **Analyst SQL:** PostgreSQL query viewer (CTEs, aggregations, window functions), Copy SQL button, animated query runner, and sortable data table.
-   - Updating all hypotheses triggers a **100% Case Readiness Score** ring and celebratory confetti pulse.
-4. **Impact Simulator (Live Sensitivity & Bridge)**
-   - Dynamic sliders + **Conservative / Base / Upside** presets.
-   - Real-time recalculated **Estimated Upside**, **New Projected Level**, **Payback Time**, **Year-1 Return**, and **Step-by-Step Value Bridge** waterfall chart.
-5. **1-Page Executive Memo & Export**
-   - Automatically synthesizes *Proven* hypotheses into a **Main Recommendation**, **3 Key Moves**, **Proven Findings Ledger**, **2×2 Impact vs. Effort Matrix**, and **90-Day Action Plan**.
-   - One-click **Copy Markdown** and print-styled **Export PDF** (`@media print`).
+### 1️⃣ Overview — SCQA Storyline & Visual Fact Base
+*Four plain-English boxes (Situation, Complication, Question, Day-1 Answer), KPI cards, and charts with **"In short:"** takeaways.*
 
-### AI & Sharing Features
-- **New AI Problem Generator (`POST /api/random-problem`):** Invents a brand-new, realistic, quantified business problem with one click — and automatically generates the entire interactive workbench for it!
-- **Custom Problem Builder (`POST /api/generate-tree`):** Type *any* problem statement and choose a framework template to build a full custom case.
-- **Ask AI Copilot (`POST /api/ai-copilot`):** Floating Material 3 extended FAB drawer for simplifying jargon, stress-testing blind spots, improving SQL queries, and drafting 30-second executive pitches.
-- **Live Key Tester (`POST /api/test-key`):** Click **Connect AI** in the header to paste and verify your own Gemini API key (stored strictly in browser `localStorage`).
-- **Smart Local Fallback:** Works smoothly even with zero API key configured — never crashes or blocks visitors.
-- **Share & Publish Modal:** Copies deep-linked URLs (`?case=...&step=...`), GitHub push commands, and a ready-to-post LinkedIn caption.
-- **Saved Problem History:** Stores your AI-generated cases locally in browser `localStorage` so you can revisit or delete them anytime.
-- **Light & Dark Material 3 Themes:** Crisp tonal surface palette with full theme switcher.
+![Step 1 Overview — SCQA Canvas and KPIs](docs/screenshots/02-step1-scqa.png)
+
+### 2️⃣ Issue Tree — Interactive MECE Problem Map
+*Branching left-to-right tree with orthogonal lines, zoom, template switching, status filters, slide-out inspector drawer, and **Practice Mode**.*
+
+![Step 2 Issue Tree — Interactive MECE Canvas](docs/screenshots/03-step2-issue-tree.png)
+
+### 3️⃣ Evidence Lab — Simple View + Analyst SQL Toggle
+*Instant plain-English verdict banner & visual chart for non-technical readers — flip to **Analyst SQL** anytime for PostgreSQL CTEs & sortable tables.*
+
+![Step 3 Evidence Lab — Simple View Verdict and Chart](docs/screenshots/04-step3-evidence-lab.png)
+
+### 4️⃣ Impact Simulator — Live Sensitivity & Value Bridge
+*Conservative / Base / Upside presets and expressive sliders recalculate projected end state, payback time, Year-1 ROI, and the waterfall bridge live.*
+
+![Step 4 Impact Simulator — Value Bridge Waterfall](docs/screenshots/05-step4-impact-sim.png)
+
+### 5️⃣ 1-Page Executive Memo — Ready to Print or Share
+*Auto-synthesizes only **Proven** findings into a Main Recommendation, 3 Key Moves, 2×2 Impact vs. Effort Matrix, 90-Day Plan, Markdown copy & PDF export.*
+
+![Step 5 Executive Memo — 2x2 Matrix and 90-Day Plan](docs/screenshots/06-step5-exec-memo.png)
 
 ---
 
-## Pre-Loaded Flagship Cases
+## 🔘 What Every Button Does (Quick Guide)
 
-Explore immediately with zero setup or API key required:
-
-1. **B2B Drywall & Gypsum Profitability Turnaround** *(ApexBuild Interiors)* — *EBITDA dropped 4.2% despite 11.8% YoY revenue growth across South & West India.* Includes 117-opportunity funnel, regional margin vs. rebate leakage chart, raw material variance, and SKU mix diagnostics.
-2. **Commercial Credit Origination DMAIC Turnaround** *(Meridian Commercial Bank)* — *Commercial loan turnaround spiked from 4.2 days to 9.6 days, causing 18% drop-off.* Includes cycle-time Pareto, rework loops %, SLA breach breakdown, and straight-through processing roadmap.
-3. **Tier-2 Dark Store Profitability & AOV Turnaround** *(SwiftCart Express)* — *Tier-2 dark stores running at -₹34 contribution margin per order.* Includes CAC vs. cumulative LTV curve, delivery batching cost chart, and AOV sensitivity sliders.
-4. **Mid-Market SaaS NRR & Expansion Playbook** *(PulseStack Cloud)* — *Net revenue retention fell from 114% to 92% in 3 quarters.* Includes cohort retention heatmap table, churn attribution, and hybrid usage-pricing expansion.
+| Button / Icon | Where | What It Does |
+| :--- | :--- | :--- |
+| **🔀 New AI Problem / New Problem** | Hero & Top Bar | Calls **Gemini 3.5 Flash Lite** (`/api/random-problem`) to invent a brand-new, realistic business problem across industries and auto-builds its entire 5-step studio. |
+| **➤ Build Tree** | Hero / Swap Problem | Takes *any* problem statement you type + your chosen framework chip and builds a custom SCQA, MECE tree, KPIs, and SQL checks. |
+| **Profitability / Market Entry / M&A / Pricing / Ops** | Prompt bar & Step 2 | Switches the MECE decomposition template instantly. |
+| **🔥 Practice** | Top Bar | Turns on **Grill Me** interview mode — hides statuses & scores whichever branch you pitch investigating first with partner feedback. |
+| **👁 Simple View / `</>` Analyst SQL** | Step 3 Header | Switches between plain-English verdicts + charts (*Simple*) and full copyable PostgreSQL queries + sortable output tables (*Analyst*). |
+| **Conservative / Base / Upside** | Step 4 Header | Jumps all financial sensitivity sliders to realistic scenario presets and updates the Value Bridge chart instantly. |
+| **✨ Ask AI Copilot** | Bottom-Right FAB | Opens your floating AI Partner chat drawer to explain jargon simply, draft a 30-second CEO pitch, or challenge blind spots. |
+| **✨ Connect AI** | Top Bar | Lets visitors test the active server key or paste their own free Gemini key (stored strictly in browser `localStorage`) with a live **Test** button. |
+| **🔗 Share** | Top Bar | Generates deep links (`?case=...&step=...`), copyable GitHub commands, and a ready-to-post LinkedIn caption. |
+| **🌓 Sun / Moon** | Top Bar | Toggles smoothly between Google Material Design 3 **Light** and **Dark** themes. |
+| **📋 Copy Markdown / 🖨 Export PDF** | Step 5 Header | Copies the executive memo as clean Markdown or triggers print-styled A4 PDF export (`@media print`). |
+| **◎ Readiness Ring** | Top Bar | Tracks how many testable hypotheses you've resolved (`0–100%`) and fires a confetti celebration at `100%`! |
 
 ---
 
-## Complete File Structure (What You Need to Run It)
+## 📦 Pre-Loaded Flagship Case Studies
 
-Every file required to run **IssueTree Studio** is already inside this repository (the only file you optionally create yourself is `.env.local` for your private Gemini API key):
+1. **🏭 B2B Drywall & Gypsum Profitability Turnaround** *(ApexBuild Interiors)* — *EBITDA dropped 4.2% despite 11.8% YoY revenue growth.* (117-opportunity funnel, distributor rebate leakage, SKU mix)
+2. **🏦 Commercial Credit Origination DMAIC Turnaround** *(Meridian Commercial Bank)* — *Loan turnaround spiked from 4.2 to 9.6 days.* (Cycle-time Pareto, rework loops %, SLA breaches)
+3. **🛵 Tier-2 Dark Store Profitability & AOV Turnaround** *(SwiftCart Express)* — *Dark stores running at -₹34 CM/order.* (CAC vs. cumulative LTV curve, delivery batching density, AOV sliders)
+4. **☁️ Mid-Market SaaS NRR & Expansion Playbook** *(PulseStack Cloud)* — *Net revenue retention fell from 114% to 92% in 3 quarters.* (Cohort retention heatmap, churn attribution, hybrid usage pricing)
+
+---
+
+## 🛠️ Issues Faced & How I Fixed Them
+
+Real engineering challenges encountered while building, integrating Gemini AI, and deploying to Vercel — documented transparently:
+
+| # | Issue Faced | Root Cause | How It Was Fixed |
+| :-: | :--- | :--- | :--- |
+| **1** | **Next.js 16 build error** on `/api/generate-tree` | `export const runtime = "nodejs"` conflicted with Next.js 16's default `cacheComponents` flag. | Removed the legacy segment config export — API routes run on Node.js by default. |
+| **2** | **`lucide-react` missing `Github` / `Linkedin` exports** | `lucide-react` v1.94 removed brand icons from its static exports. | Swapped to semantic `Terminal` and `Globe` icons for zero-error compilation. |
+| **3** | **Gemini API returned `404` on `gemini-2.5-flash`** | Google deprecated `gemini-2.5-flash` for newly issued API keys. | Upgraded all 3 AI routes (`/api/generate-tree`, `/api/random-problem`, `/api/ai-copilot`) and `/api/test-key` to **`gemini-3.5-flash-lite`**, verified live. |
+| **4** | **Intermittent Gemini `503 UNAVAILABLE` spikes** | Temporary high-demand spikes caused occasional single-attempt failures. | Added an automatic 1-retry guard (700–900ms backoff) **plus** graceful fallback to the deterministic Smart Local Engine so the UI never breaks. |
+| **5** | **Design felt too "generic AI dashboard"** | Initial dark-navy + glowing teal aesthetic looked overused and intimidating to non-technical readers. | Rebuilt the entire design system on **Google Material Design 3** tonal surfaces, `Plus Jakarta Sans` display typography, plain-English *"In short:"* chart captions, and **Simple View / Analyst SQL** toggle. |
+| **6** | **Translucent modal backgrounds & overlapping code Copy button** | QA browser testing caught bleed-through behind the Share modal and `.git` text colliding with the Copy pill. | Applied explicit opaque surface backgrounds (`bg-white dark:bg-[#191D24]`), added right padding (`pr-20`) to the command box, stripped Markdown `**` from the LinkedIn caption, and widened the KPI card grid. |
+| **7** | **Git push password prompt without a remembered password** | macOS Keychain had no GitHub PAT saved for HTTPS pushes. | Used the official GitHub CLI passwordless OAuth device flow (`gh auth login --web`) directly with the signed-in browser session. |
+| **8** | **Vercel UI changed "Add New" & didn't expose env var before Redeploy** | Vercel's updated dashboard labels the button **Add Environment Variable** (Secret type), and new env vars only apply to fresh builds. | Added `GEMINI_API_KEY` as a **Secret** for Production, triggered a **Redeploy**, and verified `{"ok":true,"mode":"env","model":"gemini-3.5-flash-lite"}` live on `https://issuetree-studio.vercel.app/api/test-key`. |
+| **9** | **Keeping API keys off GitHub** | `.env*` in `.gitignore` initially hid `.env.example` too. | Updated `.gitignore` with `!.env.example` so the empty template is tracked while `.env.local` remains strictly ignored and private. |
+
+---
+
+## 📁 Complete File Structure (Everything Needed to Run)
 
 ```text
 issuetree-studio/
-├── package.json                        # Project scripts & dependencies
-├── package-lock.json                   # Locked dependency versions
+├── package.json                        # Scripts & dependencies (next, react, @google/genai, recharts, framer-motion)
+├── package-lock.json                   # Locked versions for reproducible installs
 ├── next.config.ts                      # Next.js 16 configuration
-├── tsconfig.json                       # TypeScript settings & "@/*" alias
-├── eslint.config.mjs                   # ESLint configuration
-├── .gitignore                          # Protects node_modules, .next, and .env.local
+├── tsconfig.json                       # TypeScript config + "@/*" path alias
+├── eslint.config.mjs                   # ESLint rules
+├── .gitignore                          # Ignores node_modules, .next, .env.local (keeps .env.example)
 ├── .env.example                        # Safe template showing GEMINI_API_KEY=
 ├── LICENSE                             # MIT License
-├── README.md                           # Full documentation (this file)
+├── README.md                           # Full documentation + screenshots (this file)
+├── docs/
+│   └── screenshots/                    # 6 live production screenshots embedded above
+│       ├── 01-landing-hero.png
+│       ├── 02-step1-scqa.png
+│       ├── 03-step2-issue-tree.png
+│       ├── 04-step3-evidence-lab.png
+│       ├── 05-step4-impact-sim.png
+│       └── 06-step5-exec-memo.png
 └── src/
     ├── app/
-    │   ├── layout.tsx                  # Google Fonts (Plus Jakarta Sans, Inter, JetBrains Mono) + metadata
-    │   ├── globals.css                 # Google Material Design 3 light/dark tokens, sliders & @media print PDF styles
-    │   ├── page.tsx                    # Entry page mounting IssueTreeStudioApp
+    │   ├── layout.tsx                  # Google Fonts (Plus Jakarta Sans, Inter, JetBrains Mono) + OpenGraph metadata
+    │   ├── globals.css                 # Material Design 3 light/dark tokens, sliders & @media print PDF styles
+    │   ├── page.tsx                    # Entry point mounting IssueTreeStudioApp
     │   └── api/
-    │       ├── generate-tree/route.ts  # Gemini 3.5 Flash Lite custom case & issue tree generator (+ retry & fallback)
-    │       ├── random-problem/route.ts # Gemini 3.5 Flash Lite random industry problem inventor (+ 10-case fallback)
-    │       ├── ai-copilot/route.ts     # Floating AI Partner Copilot & "Explain Simply" endpoint
-    │       └── test-key/route.ts       # Live Gemini API key connection verifier
+    │       ├── generate-tree/route.ts  # Custom case & MECE tree builder (Gemini 3.5 Flash Lite + retry + fallback)
+    │       ├── random-problem/route.ts # Random complex industry problem inventor (+ 10-case fallback bank)
+    │       ├── ai-copilot/route.ts     # Floating AI Partner Copilot & "Explain Simply" assistant
+    │       └── test-key/route.ts       # Live Gemini API key health check
     ├── types/
-    │   └── case.ts                     # TypeScript interfaces for CaseStudy, TreeNode, SqlEvidence, Levers, etc.
+    │   └── case.ts                     # TypeScript schema for CaseStudy, TreeNode, SqlEvidence, Levers, Roadmap
     ├── data/
-    │   ├── cases.ts                    # All 4 richly populated flagship consulting case studies & SQL datasets
-    │   └── templates.ts                # 5 MECE templates (Profitability, Market Entry, M&A, Pricing, Ops/DMAIC)
+    │   ├── cases.ts                    # 4 richly populated flagship cases with realistic SQL datasets & charts
+    │   └── templates.ts                # 5 switchable MECE framework templates
     ├── lib/
-    │   ├── treeUtils.ts                # Tree traversal, add/edit/delete, Readiness Score, M3 status pills
-    │   └── localGenerator.ts           # Deterministic offline case generator (runs smoothly with zero API key)
+    │   ├── treeUtils.ts                # Tree CRUD, Readiness Score calculator & M3 status badge metadata
+    │   └── localGenerator.ts           # Deterministic offline case generator (zero-key fallback)
     └── components/
         ├── IssueTreeStudioApp.tsx      # Main state controller (cases, saved history, deep links, theme, modals)
-        ├── StudioHeader.tsx            # M3 top app bar, Readiness Ring, New Problem, Practice, Share, Connect AI
-        ├── LandingLibrary.tsx          # Hero, Gemini-style prompt bar, New AI Problem, saved cases & 4 flagship cards
+        ├── StudioHeader.tsx            # M3 app bar, Readiness Ring, New Problem, Practice, Share, Connect AI
+        ├── LandingLibrary.tsx          # Hero, prompt bar, New AI Problem, saved cases & 4 flagship cards
         ├── Step1Framing.tsx            # Editable SCQA canvas, KPI cards, diagnostic charts & Swap Problem bar
-        ├── Step2TreeBuilder.tsx        # Recursive left-to-right MECE issue tree with orthogonal lines & zoom
-        ├── NodeInspectorDrawer.tsx     # Slide-out M3 inspector (edit text, status, confidence, inline SQL, add child)
+        ├── Step2TreeBuilder.tsx        # Left-to-right recursive MECE issue tree with orthogonal lines & zoom
+        ├── NodeInspectorDrawer.tsx     # Slide-out M3 inspector (edit, status, confidence, inline SQL, add child)
         ├── Step3SqlValidator.tsx       # Evidence Lab with Simple View / Analyst SQL segmented toggle & sortable table
         ├── Step4FinancialSim.tsx       # Conservative/Base/Upside presets, sliders & Recharts Value Bridge waterfall
         ├── Step5ExecutiveMemo.tsx      # 1-page Minto Pyramid memo, 2×2 matrix, 90-day plan, Markdown & PDF export
-        ├── CaseDiagnosticChart.tsx     # Domain charts (Funnel, Pareto, CAC/LTV, Cohort Heatmap) + plain-English strips
-        ├── GrillMeBanner.tsx           # Practice Mode challenge prompt, hints, and partner-style scored feedback
-        ├── AiCopilotDrawer.tsx         # Extended FAB + floating AI Partner Copilot chat sheet
-        ├── SettingsModal.tsx           # BYOK Gemini API Key manager with Test Connection & localStorage privacy note
-        ├── ShareModal.tsx              # Deep link copy, GitHub commands & plain-text LinkedIn post template
+        ├── CaseDiagnosticChart.tsx     # Funnel, Pareto, CAC/LTV & Cohort Heatmap + plain-English strips
+        ├── GrillMeBanner.tsx           # Practice Mode challenge prompt, hints & partner-style scored feedback
+        ├── AiCopilotDrawer.tsx         # Extended FAB + floating AI Partner Copilot chat drawer
+        ├── SettingsModal.tsx           # BYOK Gemini API Key manager with live Test button
+        ├── ShareModal.tsx              # Deep links, GitHub commands & plain-text LinkedIn caption
         └── Footer.tsx                  # Framework credits & GitHub/LinkedIn links
 ```
 
-### Core Dependencies (installed automatically via `npm install`)
-- `next`, `react`, `react-dom` — App Router framework & UI runtime
-- `@google/genai` — Official Google Gemini SDK
-- `recharts` — Interactive charts, Pareto, lines & waterfall bridges
-- `framer-motion` — Smooth spring transitions & pill indicators
-- `lucide-react` — Clean Google-style vector icons
-- `canvas-confetti` — Celebration burst at 100% Case Readiness
-- `tailwindcss` v4 + `typescript` — Styling & type safety
-
 ---
 
-## How to Build Something Like This From Scratch
+## 🧱 How to Build This From Scratch
 
-If you want to learn from or rebuild a similar AI consulting app:
-
-1. **Scaffold Next.js with TypeScript & Tailwind:**
+1. **Scaffold Next.js 16 + TypeScript + Tailwind v4:**
    ```bash
    npx create-next-app@latest issuetree-studio --typescript --tailwind --app --src-dir
    cd issuetree-studio
    npm install lucide-react framer-motion recharts @google/genai canvas-confetti
    npm install -D @types/canvas-confetti
    ```
-2. **Design your data schema first (`src/types/case.ts`):** Define one clean `CaseStudy` contract containing `scqa`, `kpis`, recursive `rootNode: TreeNode`, `sqlEvidence`, `sensitivityLevers`, `actionMatrix`, `roadmap`, `diagnostic`, and `grillChallenge`.
-3. **Create rich seed cases (`src/data/cases.ts`) + templates (`src/data/templates.ts`):** That way visitors can click and explore meaningful data immediately without waiting for an AI call or configuring keys.
-4. **Build Material Design 3 tokens (`src/app/globals.css`):** Define light & dark tonal variables (`--md-surface`, `--md-primary`, `--md-primary-container`, `--md-success-container`, etc.) and print-only CSS rules (`@media print`).
-5. **Add serverless AI endpoints (`src/app/api/*/route.ts`):**
-   - Always accept an optional user-provided key (`body.apiKey`) **or** server env var (`process.env.GEMINI_API_KEY`).
-   - Request structured JSON (`responseMimeType: "application/json"`) from `gemini-3.5-flash-lite` with a 1-retry guard for transient `503` spikes.
-   - Always fall back gracefully to a deterministic local generator (`src/lib/localGenerator.ts`) so the app **never** breaks if a key is missing or rate-limited.
-6. **Build the 5 interactive views + Practice Mode + AI Copilot Drawer:** Keep state clean in one client orchestrator (`IssueTreeStudioApp.tsx`), persist user-generated cases and BYOK key in `localStorage`, and sync `?case=...&step=...` to the URL for shareable deep links.
-7. **Verify with `npm run build`**, commit without `.env.local`, push to GitHub, and deploy to Vercel.
+2. **Define a single `CaseStudy` schema** (`src/types/case.ts`) connecting SCQA, KPIs, recursive tree nodes, SQL evidence, sensitivity levers, action matrix, roadmap, and Grill Me feedback.
+3. **Seed 4 complete cases** (`src/data/cases.ts`) + **5 MECE templates** (`src/data/templates.ts`) so visitors get rich value on first load.
+4. **Style with Material Design 3 CSS variables** (`src/app/globals.css`) for crisp Light/Dark tonal parity and `@media print` PDF export.
+5. **Create 4 Next.js API routes** (`generate-tree`, `random-problem`, `ai-copilot`, `test-key`) calling **`gemini-3.5-flash-lite`** via `@google/genai` with retry + deterministic local fallback.
+6. **Verify production build (`npm run build`)**, keep secrets in `.env.local`, push to GitHub, and deploy to Vercel.
 
 ---
 
-## How to Run It on Your Computer (Mac / Windows / Linux)
+## 💻 Run on Your Computer (Mac / Windows / Linux)
 
-### Prerequisites
-- **[Node.js](https://nodejs.org/) v18.18 or newer** (v20+ or v22+ recommended) — verify with `node -v`
-- **Git** — verify with `git --version`
-- *(Optional)* A free **Gemini API key** from [Google AI Studio](https://aistudio.google.com/apikey)
+**Prerequisites:** [Node.js](https://nodejs.org/) v18.18+ (v20/22 recommended) and Git.
 
-### Steps
 ```bash
-# 1. Clone the repository
+# 1. Clone the repo
 git clone https://github.com/sannibhkar/issuetree-studio.git
 cd issuetree-studio
 
-# 2. Install all dependencies
+# 2. Install packages
 npm install
 
-# 3. (Optional) Enable server-side Gemini 3.5 Flash Lite AI
+# 3. (Optional) Add your free Gemini API key from https://aistudio.google.com/apikey
 cp .env.example .env.local
-# Open .env.local and set: GEMINI_API_KEY=your_real_key_here
+# Edit .env.local -> GEMINI_API_KEY=your_key_here
 
-# 4. Start the local dev server
+# 4. Run locally
 npm run dev
 ```
-
-Now open **[http://localhost:3000](http://localhost:3000)** in your browser.
-
-*(Optional: to test a production build locally, run `npm run build` followed by `npm start`.)*
+Open **[http://localhost:3000](http://localhost:3000)**. *(Works even without a key via the Smart Local Engine!)*
 
 ---
 
-## Step-by-Step Guide: Deploy to Vercel (Free)
+## ☁️ Deploy Your Own Copy to Vercel (Free)
 
-Follow these exact steps so anyone on the internet can open and use your live **IssueTree Studio**:
-
-### Step 1 — Push Your Code to GitHub (if not pushed yet)
-On your computer, open **Terminal** (Mac/Linux) or **PowerShell** (Windows):
-```bash
-cd /path/to/issuetree-studio
-git push -u origin main
-```
-- **Username:** `sannibhkar`
-- **Password:** A **GitHub Personal Access Token** with `repo` permission (create one at [github.com/settings/tokens](https://github.com/settings/tokens)).
-- Verify your files appear at **[https://github.com/sannibhkar/issuetree-studio](https://github.com/sannibhkar/issuetree-studio)** — and confirm `.env.local` is **NOT** listed there!
-
-### Step 2 — Sign In & Import into Vercel
-1. Go to **[vercel.com/new](https://vercel.com/new)** and click **Continue with GitHub**.
-2. Grant Vercel access to **`sannibhkar/issuetree-studio`** (if prompted).
-3. Click **Import** next to **`issuetree-studio`**.
-
-### Step 3 — Configure Build Settings & Environment Variable
-1. Leave **Framework Preset** as `Next.js` (auto-detected), **Root Directory** as `./`, and **Build Command** as default (`next build`).
-2. Expand **Environment Variables** and add:
+1. Click **[Deploy with Vercel](https://vercel.com/new/clone?repository-url=https://github.com/sannibhkar/issuetree-studio)** (or import your fork at [vercel.com/new](https://vercel.com/new)).
+2. Under **Environment Variables**, click **Add Environment Variable**:
+   - **Type:** `Secret`
    - **Key:** `GEMINI_API_KEY`
-   - **Value:** *(paste your Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey))*
-   - **Environments:** keep **Production**, **Preview**, and **Development** checked.
-   - Click **Add**.
-   *(Skipping this step still works — visitors just use the Smart Local Engine unless they click **Connect AI** to paste their own key.)*
+   - **Value:** Your Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
+   - **Environments:** `Production` (plus Preview/Development if desired)
+3. Click **Deploy** — live in ~60 seconds!
+4. Every future `git push` automatically rebuilds your live site.
 
-### Step 4 — Deploy!
-1. Click **Deploy** and wait ~60 seconds.
-2. Vercel prints your public URL (for example: `https://issuetree-studio.vercel.app`).
-3. Click **Visit** to test:
-   - Click **New AI Problem** to verify live Gemini problem generation.
-   - Open **Ask AI Copilot** → click **Explain this case simply**.
-   - Click **Share** → copy your live URL + ready-to-post LinkedIn caption!
-
-### Step 5 — Updating Your Live Site Later
-Whenever you change code and run:
-```bash
-git add -A
-git commit -m "Describe your update"
-git push
-```
-Vercel automatically rebuilds and updates your live URL within ~1 minute — zero manual redeploys!
+> 🔒 **Security Tip:** Never commit `.env.local` to GitHub. If a key is ever pasted publicly, rotate it in [Google AI Studio](https://aistudio.google.com/apikey) and update Vercel → **Settings → Environment Variables → Redeploy**.
 
 ---
 
-## Troubleshooting & Security Tips
+## 📄 License & Consulting Frameworks
 
-- **Never commit `.env.local`:** It is already excluded by `.gitignore`. Only `.env.example` (empty placeholder) belongs on GitHub.
-- **If a Gemini key is ever shared publicly or in chat:** Regenerate/rotate it in [Google AI Studio](https://aistudio.google.com/apikey), then update `.env.local` locally and **Vercel → Project Settings → Environment Variables → Redeploy**.
-- **If `gemini-2.5-flash` returns 404 on newer API keys:** This project already uses **`gemini-3.5-flash-lite`** across all routes.
-- **Temporary `503 UNAVAILABLE` from Gemini:** All generative routes automatically retry once and fall back cleanly to the Smart Local Engine so the UI never crashes.
-- **Personalize your links:** Before sharing widely, update `your-profile` (LinkedIn URL) inside `src/components/Footer.tsx`.
-- **Clean local reset:** If `npm install` ever hits a cached issue, delete `node_modules` and `.next`, then re-run `npm install && npm run dev`.
-
----
-
-## Frameworks Referenced
-MECE Principle · Minto Pyramid Principle · SCQA Executive Storytelling · Six Sigma DMAIC · Hypothesis-Driven Problem Solving
-
-## License
-[MIT](./LICENSE) — Copyright (c) 2026 Sannibh Kar. Feel free to fork, learn from, customize, and share!
+- **License:** [MIT](./LICENSE) — Copyright (c) 2026 **Sannibh Kar**. Feel free to fork, learn from, and adapt for your own interview prep!
+- **Methodologies Used:** MECE Principle · Minto Pyramid Principle · SCQA Storytelling · Six Sigma DMAIC · Hypothesis-Driven Problem Solving
