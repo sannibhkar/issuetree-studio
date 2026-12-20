@@ -37,7 +37,7 @@ export function ShareModal({
       ? showLibrary
         ? window.location.origin
         : `${window.location.origin}/?case=${encodeURIComponent(caseId)}&step=${activeStep}`
-      : "https://your-issuetree-studio.vercel.app";
+      : "https://issuetree-studio.vercel.app";
 
   const linkedInPost = `Excited to share IssueTree Studio — an interactive AI-powered problem-solving workbench I built!
 

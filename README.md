@@ -4,6 +4,10 @@
 
 > Turn messy business problems into visual issue trees, data-backed answers, financial impact bridges, and crisp one-page executive memos — **even when practicing solo.**
 
+### Live Demo: [https://issuetree-studio.vercel.app](https://issuetree-studio.vercel.app)
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-issuetree--studio.vercel.app-0B57D0?style=for-the-badge&logo=vercel&logoColor=white)](https://issuetree-studio.vercel.app)
+
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Gemini AI](https://img.shields.io/badge/Gemini-3.5%20Flash%20Lite-0B57D0?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
